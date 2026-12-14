@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Navbar</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="mxclaren css2.css">
+</head>
+<body>
+
+  <!-- Video Background -->
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="../videos/mclaren video home.mp4" type="video/mp4" id="video-source">
+  </video>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <nav class="nav-center">
+      <a href="../msn/msn.html">HOME</a>
+      <a href="#">COLLECTION</a>
+      <a href="#">OUR STORY</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="../msn/msn.html" class="logo-btn" aria-label="Kembali ke Beranda">
+        <img src="../videos/logo 3.png" alt="McLaren Logo">
+      </a>
+    </div>
+  </header>
+
+  <div class="overlay"></div>
+
+  <script>
+    const videoPlayer = document.getElementById('bg-video');
+    const videoSource = document.getElementById('video-source');
+
+    const playlist = [
+      "../videos/mclaren video home.mp4"
+    ];
+
+    let currentVideoIndex = 0;
+
+    videoPlayer.onended = function () {
+      currentVideoIndex++;
+      if (currentVideoIndex >= playlist.length) {
+        currentVideoIndex = 0;
+      }
+      videoSource.src = playlist[currentVideoIndex];
+      videoPlayer.load();
+      videoPlayer.play();
+    };
+
+    // Navbar jadi hitam saat menu diklik
+    const navbar = document.querySelector('.navbar');
+    const links = document.querySelectorAll('.nav-center a');
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        navbar.classList.add('active');
+        links.forEach(l => l.classList.remove('current'));
+        link.classList.add('current');
+      });
+    });
+  </script>
+
+</body>
+</html>
