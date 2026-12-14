@@ -16,7 +16,7 @@
 
 <!-- INTRO LOGO ANIMATION -->
   <div class="intro-screen" id="introScreen">
-    <img src="../videos/logo 3.png" alt="Casflo Logo">
+    <img src="../videos/casko.png" alt="Casflo Logo">
   </div>
 
   <!-- Video Background -->
@@ -50,39 +50,7 @@
   <div class="overlay"></div>
 
   <script>
-    const videoPlayer = document.getElementById('bg-video');
-    const videoSource = document.getElementById('video-source');
-
-    const playlist = [
-      "../videos/mclaren video home.mp4"
-    ];
-
-    let currentVideoIndex = 0;
-
-    videoPlayer.onended = function () {
-      currentVideoIndex++;
-      if (currentVideoIndex >= playlist.length) {
-        currentVideoIndex = 0;
-      }
-      videoSource.src = playlist[currentVideoIndex];
-      videoPlayer.load();
-      videoPlayer.play();
-    };
-
-    // Navbar jadi hitam saat menu diklik
-    const navbar = document.querySelector('.navbar');
-    const links = document.querySelectorAll('.nav-center a');
-
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        navbar.classList.add('active');
-        links.forEach(l => l.classList.remove('current'));
-        link.classList.add('current');
-      });
-    });
-  </script>
-  
-// INTRO LOGO ANIMATION
+    // INTRO LOGO ANIMATION
 
 const introScreen = document.getElementById("introScreen");
 
@@ -128,6 +96,40 @@ if (document.readyState === "complete") {
 
 // Pengaman jika halaman terlalu lama dimuat
 setTimeout(hideIntro, 8000);
+
+    const videoPlayer = document.getElementById('bg-video');
+    const videoSource = document.getElementById('video-source');
+
+    const playlist = [
+      "../videos/mclaren video home.mp4"
+    ];
+
+    let currentVideoIndex = 0;
+
+    videoPlayer.onended = function () {
+      currentVideoIndex++;
+      if (currentVideoIndex >= playlist.length) {
+        currentVideoIndex = 0;
+      }
+      videoSource.src = playlist[currentVideoIndex];
+      videoPlayer.load();
+      videoPlayer.play();
+    };
+
+    // Navbar jadi hitam saat menu diklik
+    const navbar = document.querySelector('.navbar');
+    const links = document.querySelectorAll('.nav-center a');
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        navbar.classList.add('active');
+        links.forEach(l => l.classList.remove('current'));
+        link.classList.add('current');
+      });
+    });
+  </script>
+  
+
 
 </body>
 </html>
