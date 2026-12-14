@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luxury Navbar</title>
+  <title>Casko</title>
 
   <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="mxclaren css2.css">
+  <link rel="stylesheet" href="home parfum.css">
 </head>
 <body>
+
+<!-- INTRO LOGO ANIMATION -->
+  <div class="intro-screen" id="introScreen">
+    <img src="../videos/logo 3.png" alt="Casflo Logo">
+  </div>
 
   <!-- Video Background -->
   <video autoplay muted loop playsinline id="bg-video">
@@ -30,14 +35,14 @@
     </div>
 
     <nav class="nav-center">
-      <a href="../msn/msn.html">HOME</a>
+      <a href="hOME PARFUM.HTML">HOME</a>
       <a href="#">COLLECTION</a>
       <a href="#">OUR STORY</a>
     </nav>
 
     <div class="nav-right">
       <a href="../msn/msn.html" class="logo-btn" aria-label="Kembali ke Beranda">
-        <img src="../videos/logo 3.png" alt="McLaren Logo">
+        <img src="../videos/casko.png" alt="casko Logo">
       </a>
     </div>
   </header>
@@ -76,6 +81,53 @@
       });
     });
   </script>
+  
+// INTRO LOGO ANIMATION
+
+const introScreen = document.getElementById("introScreen");
+
+const introStart = Date.now();
+
+let hideScheduled = false;
+
+function hideIntro() {
+
+    if (hideScheduled) return;
+
+    hideScheduled = true;
+
+    // Logo tampil minimal 1,7 detik
+    const remaining = Math.max(
+        0,
+        1700 - (Date.now() - introStart)
+    );
+
+    setTimeout(() => {
+
+        introScreen.classList.add("intro-hidden");
+
+        setTimeout(() => {
+            introScreen.remove();
+        }, 1000);
+
+    }, remaining);
+}
+
+// Saat halaman selesai dimuat
+if (document.readyState === "complete") {
+
+    hideIntro();
+
+} else {
+
+    window.addEventListener("load", hideIntro, {
+        once: true
+    });
+
+}
+
+// Pengaman jika halaman terlalu lama dimuat
+setTimeout(hideIntro, 8000);
 
 </body>
 </html>
