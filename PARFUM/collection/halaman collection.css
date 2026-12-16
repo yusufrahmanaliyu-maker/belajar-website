@@ -1,0 +1,305 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    background: #f7f7f7;
+    color: #111;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    height: 80px;
+
+    background: #080808;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+}
+
+.nav-left,
+.nav-right {
+    width: 80px;
+}
+
+.hamburger {
+    width: 26px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    height: 2px;
+    background: white;
+    margin: 6px 0;
+}
+
+.nav-center {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-center a {
+    position: relative;
+
+    color: #fff;
+    text-decoration: none;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    padding-bottom: 5px;
+}
+
+.nav-center a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 1px;
+
+    background: #fff;
+
+    transition: width 0.3s ease;
+}
+
+.nav-center a:hover::after,
+.nav-center a.current::after {
+    width: 100%;
+}
+
+.nav-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.logo-btn img {
+    height: 40px;
+    width: auto;
+}
+
+
+/* COLLECTION HEADER */
+
+.collection-header {
+    text-align: center;
+    padding: 85px 20px 55px;
+}
+
+.collection-header p {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #888;
+    margin-bottom: 18px;
+}
+
+.collection-header h1 {
+    font-size: 35px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.collection-header span {
+    font-size: 12px;
+    color: #888;
+}
+
+
+/* PRODUCT GRID */
+
+.product-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+    padding: 20px 35px 80px;
+}
+
+
+/* PRODUCT CARD */
+
+.product-card {
+    position: relative;
+
+    overflow: hidden;
+
+    background: #fff;
+
+    cursor: pointer;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* IMAGE */
+
+.product-image {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 3 / 4;
+
+    overflow: hidden;
+}
+
+.product-image img {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.8s ease;
+}
+
+
+/* HOVER IMAGE */
+
+.image-main {
+    opacity: 1;
+}
+
+.image-hover {
+    opacity: 0;
+    transform: scale(1.05);
+}
+
+
+/* IMAGE CHANGE */
+
+.product-card:hover .image-main,
+.product-card.is-active .image-main {
+    opacity: 0;
+    transform: scale(1.08);
+}
+
+.product-card:hover .image-hover,
+.product-card.is-active .image-hover {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* PRODUCT INFO */
+
+.product-info {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 20px 15px;
+
+    background: #080808;
+    color: #fff;
+
+    transform: translateY(100%);
+    opacity: 0;
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.4s ease;
+}
+
+.product-card:hover .product-info,
+.product-card.is-active .product-info {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.product-info h3 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.product-info p {
+    font-size: 10px;
+    color: #aaa;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    color: #888;
+
+    text-align: center;
+
+    padding: 25px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .nav-center {
+        gap: 12px;
+    }
+
+    .nav-center a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .nav-left,
+    .nav-right {
+        width: 45px;
+    }
+
+    .collection-header h1 {
+        font-size: 25px;
+    }
+
+    .product-grid {
+        gap: 12px;
+        padding: 15px;
+    }
+
+}
