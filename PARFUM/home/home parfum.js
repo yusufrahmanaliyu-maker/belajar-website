@@ -14,7 +14,7 @@
     const remaining = Math.max(0, minimumVisibleTime - (Date.now() - introStartedAt));
 
     window.setTimeout(() => {
-      intro.classList.add("is-hidden");
+      intro.classList.add("intro-hidden");
       document.body.classList.remove("intro-active");
       window.setTimeout(() => intro.remove(), 900);
     }, remaining);
@@ -42,74 +42,78 @@
   window.addEventListener("scroll", updateNavbar, { passive: true });
   updateNavbar();
 
-  // Gallery image swap: hover on desktop; tap/click on touch screens.
-  document.querySelectorAll(".gallery-image-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const nextState = !button.classList.contains("is-active");
-      button.classList.toggle("is-active", nextState);
-      button.setAttribute("aria-pressed", String(nextState));
-    });
-  });
+  // GALERI HORIZONTAL: scroll ke bawah = foto bergeser dari kanan ke kiri.
+  const galeri = document.getElementById("fragrance-gallery");
+  const pin = galeri && galeri.querySelector(".lando-pin");
+  const track = galeri && galeri.querySelector(".lando-track");
 
-  // Desktop: vertical scroll drives the horizontal gallery from right to left.
-  // Mobile: users swipe the gallery horizontally with their finger instead.
-  const gallerySection = document.getElementById("fragrance-gallery");
-  const galleryStage = document.getElementById("galleryStage");
-  const galleryTrack = document.getElementById("galleryTrack");
-  const desktopQuery = window.matchMedia("(min-width: 801px) and (hover: hover)");
+  if (galeri && pin && track) {
+    const tanpaAnimasi = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let jarak = 0, target = 0, posisi = 0, frame = null;
 
-  let maxTravel = 0;
-  let ticking = false;
+    const batas = (n) => Math.min(1, Math.max(0, n));
 
-  function measureGallery() {
-    if (!gallerySection || !galleryStage || !galleryTrack) return;
-
-    if (!desktopQuery.matches) {
-      gallerySection.style.height = "auto";
-      galleryTrack.style.transform = "translate3d(0,0,0)";
-      maxTravel = 0;
-      return;
+    function gambar() {
+      track.style.transform = `translate3d(${-posisi * jarak}px, 0, 0)`;
+      const terang = batas((posisi - 0.12) / 0.55);
+      galeri.style.setProperty("--p", posisi.toFixed(4));
+      galeri.style.setProperty("--terang", terang.toFixed(3));
+      galeri.classList.toggle("is-terang", terang > 0.5);
     }
 
-    // The gallery moves until its final card is visible with a little right margin.
-    maxTravel = Math.max(0, galleryTrack.scrollWidth - galleryStage.clientWidth + 40);
-    gallerySection.style.height = `${window.innerHeight + maxTravel}px`;
-    updateGalleryPosition();
-  }
+    function jalan() {
+      posisi += (target - posisi) * (tanpaAnimasi.matches ? 1 : 0.12);
+      if (Math.abs(target - posisi) < 0.0005) posisi = target;
+      gambar();
+      frame = posisi === target ? null : requestAnimationFrame(jalan);
+    }
 
-  function updateGalleryPosition() {
-    if (!desktopQuery.matches || !gallerySection || !galleryTrack) return;
+    function hitung() {
+      target = jarak ? batas(-galeri.getBoundingClientRect().top / jarak) : 0;
+      if (frame === null) frame = requestAnimationFrame(jalan);
+    }
 
-    const sectionTop = gallerySection.getBoundingClientRect().top + window.scrollY;
-    const scrollRange = Math.max(1, gallerySection.offsetHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, (window.scrollY - sectionTop) / scrollRange));
-    const translateX = -maxTravel * progress;
+    // Panjang galeri dihitung otomatis dari elemen yang paling kanan,
+    // jadi kalau kamu menambah foto/tulisan tidak perlu mengubah JS.
+    function ukur() {
+      let lebar = 0;
+      for (const el of track.children) lebar = Math.max(lebar, el.offsetLeft + el.offsetWidth);
+      lebar += track.clientHeight * 0.18;
+      jarak = Math.max(0, lebar - pin.clientWidth);
+      galeri.style.height = `${pin.offsetHeight + jarak}px`;
+      hitung();
+    }
 
-    galleryTrack.style.transform = `translate3d(${translateX}px, 0, 0)`;
-  }
+    window.addEventListener("scroll", hitung, { passive: true });
+    window.addEventListener("resize", ukur);
+    window.addEventListener("load", ukur);
+    if (document.fonts) document.fonts.ready.then(ukur);
+    ukur();
 
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      updateGalleryPosition();
-      ticking = false;
+    // Tulisan muncul saat masuk layar.
+    if ("IntersectionObserver" in window) {
+      galeri.classList.add("js-anim");
+      const pengamat = new IntersectionObserver((daftar) => {
+        daftar.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("tampil");
+          pengamat.unobserve(e.target);
+        });
+      }, { threshold: 0.15 });
+      track.querySelectorAll(".foto, .tulisan").forEach((el) => pengamat.observe(el));
+    }
+
+    // Kalau file foto hover tidak ditemukan, foto utama tetap tampil.
+    track.querySelectorAll("img.hover").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) img.remove();
+      else img.addEventListener("error", () => img.remove(), { once: true });
     });
-  }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", measureGallery);
-  if (typeof desktopQuery.addEventListener === "function") {
-    desktopQuery.addEventListener("change", measureGallery);
-  } else {
-    desktopQuery.addListener(measureGallery);
-  }
-
-  // Wait for images/fonts to settle before measuring widths.
-  window.addEventListener("load", measureGallery, { once: true });
-  if (document.readyState === "complete") {
-    measureGallery();
-  } else {
-    window.setTimeout(measureGallery, 500);
+    // Di HP tidak ada kursor: ketuk foto untuk mengganti gambar.
+    if (window.matchMedia("(hover: none)").matches) {
+      track.querySelectorAll(".foto").forEach((foto) => {
+        foto.addEventListener("click", () => foto.classList.toggle("aktif"));
+      });
+    }
   }
 })();

@@ -123,65 +123,99 @@
       </div>
     </section>
 
-    <!-- PURE WHITE CANVAS / VISUAL PAUSE -->
-    <section class="white-canvas" aria-label="A quiet moment"></section>
+    <!-- TEKS BESAR SEBELUM GALERI -->
+    <section class="statement">
+      <p class="eyebrow">THE CASFLO COLLECTION</p>
+      <h2>SIX SCENTS, SIX <em>stories.</em> MADE TO BE <em>remembered</em> LONG AFTER YOU LEAVE THE ROOM.</h2>
+    </section>
 
-    <!-- LANDO-INSPIRED PINNED HORIZONTAL GALLERY -->
-    <section class="horizontal-gallery" id="fragrance-gallery">
-      <div class="gallery-viewport">
-        <div class="gallery-topline">
-          <span>CASFLO / THE COLLECTION</span>
-          <span>SCROLL TO MOVE →</span>
-        </div>
-        <div class="gallery-track" id="galleryTrack">
+    <!-- =====================================================
+         GALERI HORIZONTAL ALA LANDO NORRIS
 
-          <article class="gallery-card gallery-portrait" tabindex="0">
-            <div class="gallery-image-wrap">
-              <img class="gallery-main" src="../videos/parfume1.jpg" alt="Casflo Amour fragrance">
-              <img class="gallery-alt" src="../videos/parfum(1) hover.jpg" alt="Casflo Amour alternate view">
+         Angka di style="..." :
+           --x     = posisi kiri-kanan (makin besar = makin ke kanan)
+           --y     = posisi atas-bawah (0 = paling atas, 100 = paling bawah)
+           --h     = SKALA / tinggi foto (% dari tinggi layar)
+           --rasio = bentuk foto (3/4 = tegak, 1/1 = kotak, 4/3 = melebar)
+           --w     = lebar blok tulisan
+    ====================================================== -->
+    <section class="lando" id="fragrance-gallery">
+      <div class="lando-pin">
+        <svg class="lando-garis" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-100 210 C150 60 330 330 560 230 S880 20 1120 160 S1450 330 1720 130"/>
+          <path d="M-100 520 C120 380 300 660 540 540 S820 330 1060 470 S1420 690 1720 460"/>
+          <path d="M-100 800 C200 690 380 940 650 810 S980 640 1230 770 S1520 900 1720 760"/>
+          <path d="M260 380 C330 290 520 310 530 410 S370 510 290 470 S220 430 260 380Z"/>
+          <path d="M1180 570 C1250 470 1450 500 1450 610 S1280 720 1200 670 S1140 630 1180 570Z"/>
+        </svg>
+
+        <div class="lando-track">
+
+          <!-- FOTO 1 -->
+          <figure class="foto" style="--x:18; --y:9; --h:41; --rasio:3/4;">
+            <figcaption>01 — CASFLO AMOUR</figcaption>
+            <div class="bingkai">
+              <img class="utama" src="../videos/parfume1.jpg" alt="Casflo Amour">
+              <img class="hover" src="../videos/parfum(1) hover.jpg" alt="">
             </div>
-            <h3>Casflo Amour</h3>
-          </article>
+          </figure>
 
-          <article class="gallery-card gallery-landscape" tabindex="0">
-            <div class="gallery-image-wrap">
-              <img class="gallery-main" src="../videos/parfum2.jpg" alt="Casflo Maison Dulce fragrance">
-              <img class="gallery-alt" src="../videos/parfum(2) hover.jpg" alt="Casflo Maison Dulce alternate view">
+          <!-- FOTO 2 -->
+          <figure class="foto" style="--x:54; --y:60; --h:31; --rasio:1.42/1;">
+            <figcaption>02 — MAISON DULCE</figcaption>
+            <div class="bingkai">
+              <img class="utama" src="../videos/parfum2.jpg" alt="Casflo Maison Dulce">
+              <img class="hover" src="../videos/parfum(2) hover.jpg" alt="">
             </div>
-            <h3>Casflo Maison Dulce</h3>
-          </article>
+          </figure>
 
-          <article class="gallery-card gallery-portrait" tabindex="0">
-            <div class="gallery-image-wrap">
-              <img class="gallery-main" src="../videos/parfum3.jpg" alt="Casflo L'Amorette fragrance">
-              <img class="gallery-alt" src="../videos/parfum(3) hover.jpg" alt="Casflo L'Amorette alternate view">
-            </div>
-            <h3>Casflo L'Amorette</h3>
-          </article>
+          <!-- TULISAN 1 -->
+          <div class="tulisan" style="--x:112; --y:9; --w:68;">
+            <p>Aroma yang tepat tidak perlu <b>berteriak</b> untuk <b>diingat.</b></p>
+            <span class="ttd">casflo</span>
+          </div>
 
-          <article class="gallery-card gallery-landscape" tabindex="0">
-            <div class="gallery-image-wrap">
-              <img class="gallery-main" src="../videos/parfum4.jpg" alt="Casflo Celestine fragrance">
-              <img class="gallery-alt" src="../videos/parfum(4).jpg" alt="Casflo Celestine alternate view">
+          <!-- FOTO 3 -->
+          <figure class="foto" style="--x:112; --y:37; --h:56; --rasio:3/4;">
+            <figcaption>03 — L'AMORETTE</figcaption>
+            <div class="bingkai">
+              <img class="utama" src="../videos/parfum3.jpg" alt="Casflo L'Amorette">
+              <img class="hover" src="../videos/parfum(3) hover.jpg" alt="">
             </div>
-            <h3>Casflo Celestine</h3>
-          </article>
+          </figure>
 
-          <article class="gallery-card gallery-portrait" tabindex="0">
-            <div class="gallery-image-wrap">
-              <img class="gallery-main" src="../videos/gallery-solanne.jpg" alt="Casflo Solanne fragrance">
-              <img class="gallery-alt" src="../videos/gallery-solanne-hover.jpg" alt="Casflo Solanne alternate view">
+          <!-- FOTO 4 -->
+          <figure class="foto" style="--x:194; --y:11; --h:31; --rasio:1.42/1;">
+            <figcaption>04 — CELESTINE</figcaption>
+            <div class="bingkai">
+              <img class="utama" src="../videos/parfum4.jpg" alt="Casflo Celestine">
+              <img class="hover" src="../videos/parfum(4).jpg" alt="">
             </div>
-            <h3>Casflo Solanne</h3>
-          </article>
+          </figure>
 
-          <article class="gallery-card gallery-portrait gallery-last" tabindex="0">
-            <div class="gallery-image-wrap">
-              <img class="gallery-main" src="../videos/gallery-mellie.jpg" alt="Casflo Mellie fragrance">
-              <img class="gallery-alt" src="../videos/gallery-mellie-hover.jpg" alt="Casflo Mellie alternate view">
+          <!-- FOTO 5 -->
+          <figure class="foto" style="--x:232; --y:54; --h:38; --rasio:3/4;">
+            <figcaption>05 — SOLANNE</figcaption>
+            <div class="bingkai">
+              <img class="utama" src="../videos/gallery-solanne.jpg" alt="Casflo Solanne">
+              <img class="hover" src="../videos/gallery-solanne-hover.jpg" alt="">
             </div>
-            <h3>Casflo Mellie</h3>
-          </article>
+          </figure>
+
+          <!-- FOTO 6 -->
+          <figure class="foto" style="--x:294; --y:5; --h:61; --rasio:3/4;">
+            <figcaption>06 — MELLIE</figcaption>
+            <div class="bingkai">
+              <img class="utama" src="../videos/gallery-mellie.jpg" alt="Casflo Mellie">
+              <img class="hover" src="../videos/gallery-mellie-hover.jpg" alt="">
+            </div>
+          </figure>
+
+          <!-- TULISAN 2 -->
+          <div class="tulisan" style="--x:294; --y:75; --w:76;">
+            <p>Tinggalkan sedikit <b>dirimu</b> di setiap ruangan yang kamu lewati.</p>
+            <span class="ttd">casflo</span>
+          </div>
 
         </div>
       </div>
