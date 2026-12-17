@@ -190,7 +190,7 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: #1b1612;
+  background: #483321;
   color: #f3f1ec;
 }
 .statement .eyebrow { color: var(--accent); margin-bottom: 28px; }
@@ -333,7 +333,7 @@ img { display: block; max-width: 100%; }
 /* HMNS-INSPIRED EDITORIAL BRAND SECTION */
 .brand-section { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); min-height: 620px; background: #f3f1ec; }
 .brand-image { min-height: 520px; overflow: hidden; }
-.brand-image img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; }
+.brand-image img { width: 100%; height: 85%; min-height: 520px; object-fit: cover; }
 .brand-copy { padding: clamp(45px, 8vw, 120px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .brand-copy h2 { margin: 25px 0; font-size: clamp(35px, 4.2vw, 60px); line-height: 1.13; font-weight: 400; letter-spacing: -2px; }
 .brand-copy > p:not(.eyebrow) { max-width: 430px; color: #6d6b65; font-size: 12px; line-height: 2; }
@@ -390,4 +390,15 @@ img { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+.lando-garis { display: none; }
+.lando-pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .15;
+  background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+  background-size: 24px 24px;
 }
